@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why you should sometimes build the less valuable feature first — Pär Arvidsson</title>
+<meta name="author" content="Pär Arvidsson">
+<meta name="description" content="When two features compete for the same team, how much does each one cost the other in waiting time?">
+<link rel="canonical" href="https://arvidsson.github.io/product-essays/cost-of-delay/">
+<link rel="alternate" type="application/rss+xml" title="Product essays" href="../feed.xml">
+<meta property="og:title" content="Why you should sometimes build the less valuable feature first">
+<meta property="og:description" content="When two features compete for the same team, how much does each one cost the other in waiting time?">
+<meta property="og:url" content="https://arvidsson.github.io/product-essays/cost-of-delay/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Product essays by Pär Arvidsson">
+<style>body{margin:0;background:white;color:#111;font:clamp(19px,1.65vw,22px)/1.46 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-kerning:normal}
+main{width:min(90%,44em);margin:1em auto 5em}
+header{text-align:center;margin:0 auto 2.2em}
+nav{display:flex;border:1px dotted #aaa;font-size:.78em;letter-spacing:.055em;text-transform:uppercase}
+nav a{flex:1;padding:.42em 0;text-decoration:none;color:#555}
+nav a+a{border-left:1px dotted #aaa}
+h1{font-size:clamp(33px,4vw,53px);line-height:1.08;font-variant:small-caps;text-wrap:balance;margin:1em auto .55em}
+header small{display:block;text-wrap:balance}
+header small>*{white-space:nowrap}
+header p{font-size:.98em;font-style:italic;max-width:36em;margin:.7em auto;text-wrap:balance}
+small{font-size:.8em;color:#444}
+article{max-width:31em;position:relative}
+p{margin:0;text-wrap:pretty}
+article>p+p{text-indent:1.45em}
+article>p:first-child:first-letter{float:left;font-size:3.75em;line-height:.75;padding:.08em .08em 0 0}
+h2{font-size:1.48em;font-weight:400;font-style:italic;line-height:1.16;margin:1.5em 0 .45em;text-wrap:balance;scroll-margin-top:1em}
+a{color:inherit;text-underline-offset:.14em;text-decoration-thickness:1px}
+::selection{background:#222;color:white}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+figure{margin:1.4em 0;position:relative}
+figure div{display:flex;justify-content:space-between;font-size:.8em;font-variant:small-caps;letter-spacing:.04em}
+figure>svg{display:block;width:100%;margin:.35em 0}
+figcaption,aside{font-size:.78em;line-height:1.36;color:#444}
+@media(min-width:1040px){
+aside,figcaption{position:absolute;left:108%;width:33%}
+figcaption{top:22%}
+}
+@media(max-width:1039px){
+main{max-width:32em}
+aside{margin:.85em 0;padding-left:1em;border-left:1px solid #999}
+}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,2vw,19px);font-variant-numeric:tabular-nums;margin:1.45em 0;border-block:1.5px solid}
+th,td{text-align:left;padding:.35em .2em}
+th{border-bottom:1px solid #888;line-height:1.15}
+blockquote{font-size:1.15em;font-style:italic;margin:1em 0;padding:.6em 0;border-block:1px solid #aaa}
+ul{padding-left:1.2em;font-size:.9em}
+article li+li{margin-top:.65em}
+@media(max-width:540px){nav{font-size:.64em}article>p+p{text-indent:1em}th,td{padding:.35em .1em}}
+@media print{body{font-size:12pt}nav{display:none}figure,table,blockquote{break-inside:avoid}h2{break-after:avoid}}
+footer{margin:3em 0;font-size:.8em}
+section{padding:1em 0;border-top:1px solid #bbb}
+h3{margin:0 0 .4em;line-height:1.2}
+.topics a{display:inline-block;margin:.15em 0;font-size:.9em}
+th,td{overflow-wrap:anywhere}
+figure>svg{max-height:16em}
+
+.site,.pager{border:0;text-transform:none;letter-spacing:normal;gap:1.5em;justify-content:center}
+.site a,.pager a{flex:none;border:0;text-decoration:underline}
+.site{margin-bottom:1em}
+footer .site{font-size:1em}
+.pager{border-block:1px solid #bbb;padding:.9em 0;margin-bottom:1em;font-size:1.1em}
+.pager:empty{display:none}
+.pager a{flex:1;max-width:48%;line-height:1.3;text-wrap:balance}
+.pager [rel=prev]{margin-right:auto}
+.pager [rel=next]{margin-left:auto;text-align:right}
+.pager span{display:block;font-variant:small-caps;letter-spacing:.04em;margin-bottom:.3em}
+section[id]{scroll-margin-top:1em}
+section[id] h2{margin-top:0}
+section:target h2 a{text-decoration:underline double}
+@media(hover:hover){
+  a:hover,section:target h2 a:hover{color:#111;text-decoration:underline solid;text-decoration-thickness:.09em;text-underline-offset:.2em}
+}
+section small{display:block;margin-top:.4em}
+@media(max-width:540px){.site{font-size:.8rem}.pager{flex-direction:column;gap:.5em}.pager a{max-width:100%}}
+</style></head>
+<body><main id="top"><header><nav class="site" aria-label="Blog"><a href="../">All essays</a><a href="../topics/">Topics</a><a href="../about/">About</a></nav>
+    <nav aria-label="Article sections"><a href="#example">Example</a><a href="#cd3">Method</a><a href="#estimates">Estimates</a><a href="#reading">Reading</a></nav><h1>Why you should sometimes build the less valuable feature first</h1>
+    <small><time datetime="2026-12-21">21 December 2026</time> &middot; <i><a href="../topics/#economics">Economics</a></i>, <i><a href="../topics/#prioritization">Prioritization</a></i></small><small>By Pär Arvidsson</small>
+    <p>When two features compete for the same team, how much does each one cost the other in waiting time?</p></header>
+    <article><p>Two projects can both be worth doing and still cost each other money. Whenever they need the same team, the one that goes first determines how long the other has to wait.</p>
+<p>That makes sequencing a different decision from choosing what to fund. Even if the budget, scope and final delivery date are fixed, you can often improve the return by changing the order.</p>
+<p>Consider an onboarding improvement worth €10,000 a week in new revenue and a billing change worth €4,000 a week in saved effort. Assume the extra revenue has negligible marginal costs. Onboarding takes six weeks to deliver and billing takes one.</p>
+<h2 id="example">The cost of going first</h2>
+<p>Let’s assume the same team needs to deliver both improvements and can only work on one at a time. For simplicity, we’ll treat each euro of revenue as worth the same as a euro of savings. Both improvements start paying off as soon as they ship.</p>
+<figure role="img" aria-label="Two seven-week schedules. Onboarding first costs €88,000 in waiting. Billing first costs €74,000.">
+<div>Delivery order <span>Cost of waiting</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" data-d2-version="v0.12.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 520 138"><svg class="d2-3332096150 d2-svg" width="520" height="138" viewBox="-2 -3 520 138"><rect x="-2" y="-3" width="520" height="138" fill="#ffffff" class=" fill-N7" stroke-width="0"/><style>.d2-3332096150 .text-bold{font-family:d2-3332096150-font-bold}@font-face{font-family:d2-3332096150-font-bold;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.d2-3332096150 .fill-N7{fill:#ffffff}.d2-3332096150 .stroke-B1{stroke:#333333}.d2-3332096150 .stroke-B2{stroke:#333333}.appendix text.text{fill:#101010}</style><g class="Zmlyc3Q= row"><g class="shape"><rect x="0" y="0" width="420" height="60" rx="10" stroke="#333333" fill="transparent" class=" stroke-B1" style="stroke-width:0;stroke-opacity:0.3;"/></g></g><g class="Y29zdDE= total"><g class="shape"></g><text x="473.5" y="23" fill="#222222" class="text-bold" style="text-anchor:middle;font-size:23px">€88,000</text></g><g class="c2Vjb25k row"><g class="shape"><rect x="0" y="72" width="420" height="60" rx="10" stroke="#333333" fill="transparent" class=" stroke-B1" style="stroke-width:0;stroke-opacity:0.3;"/></g></g><g class="Y29zdDI= total"><g class="shape"></g><text x="473.5" y="95" fill="#222222" class="text-bold" style="text-anchor:middle;font-size:23px">€74,000</text></g><g class="Zmlyc3QuYQ== long"><g class="shape"><rect x="0" y="0" width="360" height="60" stroke="#333333" fill="#222222" class=" stroke-B1" style="stroke-width:0;"/></g><text x="180" y="37.5" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:21px">Onboarding · 6 weeks</text></g><g class="Zmlyc3QuYg== short"><g class="shape"><rect x="360" y="0" width="60" height="60" stroke="#333333" fill="#cccccc" class=" stroke-B1" style="stroke-width:0;"/></g><text x="390" y="37.5" fill="#111111" class="text-bold" style="text-anchor:middle;font-size:21px">B</text></g><g class="c2Vjb25kLmI= short"><g class="shape"><rect x="0" y="72" width="60" height="60" stroke="#333333" fill="#cccccc" class=" stroke-B1" style="stroke-width:0;"/></g><text x="30" y="109.5" fill="#111111" class="text-bold" style="text-anchor:middle;font-size:21px">B</text></g><g class="c2Vjb25kLmE= long"><g class="shape"><rect x="60" y="72" width="360" height="60" stroke="#333333" fill="#222222" class=" stroke-B1" style="stroke-width:0;"/></g><text x="240" y="109.5" fill="#ffffff" class="text-bold" style="text-anchor:middle;font-size:21px">Onboarding · 6 weeks</text></g></svg></svg>
+
+<figcaption><em>Figure 1.</em> B marks the one week spent on billing. Both schedules end in week seven.</figcaption></figure>
+<p>Start with onboarding and we miss six weeks of revenue (€60,000). Meanwhile, the billing team spends seven more weeks doing manual work (€28,000). That brings the total cost of waiting to <strong>€88,000</strong>.</p>
+<p>Reverse the order and we give up seven weeks of onboarding revenue (€70,000), but pay for just one more week of manual work (€4,000). The total drops to <strong>€74,000</strong>.</p>
+<p>We deliver exactly the same things, with exactly the same team, in exactly the same amount of time. <strong>We’ve saved €14,000 simply by changing the order in which we do the work.</strong></p>
+<p>The billing improvement gets six additional weeks to generate value, while the onboarding improvement only has to wait one additional week.</p>
+<h2>Every priority makes something else wait</h2>
+<p>One way to see the trade-off is to give each project a vote on the other’s duration. The people waiting for billing have a strong interest in whether onboarding takes two weeks or six. They’re easy to miss in a meeting devoted to onboarding.</p>
+<p>A six-week initiative effectively asks every other initiative competing for the same team to wait six weeks. Sometimes that’s a perfectly reasonable trade-off. But we should probably know what that trade-off costs.</p>
+<h2 id="cd3">A surprisingly simple calculation</h2>
+<p>There’s a concept in product development called <strong>Cost of Delay Divided by Duration</strong>, commonly abbreviated CD3.</p>
+<p>Divide the cost of waiting one week by the number of weeks required to deliver. The higher score goes first.</p>
+<aside><em>CD3</em><br>Weekly cost of delay &divide; weeks to deliver. The higher score goes first.</aside><table>
+<thead>
+<tr>
+<th>Initiative</th>
+<th style="text-align:right">Weekly cost of delay</th>
+<th style="text-align:right">Duration</th>
+<th style="text-align:right">CD3 score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onboarding</td>
+<td style="text-align:right">€10,000</td>
+<td style="text-align:right">6 weeks</td>
+<td style="text-align:right">1,667</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td style="text-align:right">€4,000</td>
+<td style="text-align:right">1 week</td>
+<td style="text-align:right">4,000</td>
+</tr>
+</tbody>
+</table>
+<p>What I particularly like about this model is that it forces a conversation about time. Something relatively small can deserve immediate attention because we can start benefiting from it almost immediately.</p>
+<h2 id="estimates">But who actually knows these numbers?</h2>
+<p>I’ve used conveniently precise numbers in this example. In reality, you might have a questionable revenue forecast, an engineering estimate with considerable uncertainty and a stakeholder who is absolutely convinced their initiative is urgent.</p>
+<p>Let’s revisit our example and ask a slightly different question. <strong>How valuable would the billing improvement need to be for us to do it first?</strong></p>
+<p>Delaying onboarding by one week costs us €10,000. Doing billing first gives us six additional weeks of savings.</p>
+<aside><em>Break-even point</em><br>&euro;10,000 &divide; 6 &asymp; &euro;1,667 per week.</aside><p>Divide €10,000 by six and you get roughly <strong>€1,667 a week</strong>. That’s our break-even point.</p>
+<p>Suddenly, we have a much easier question to answer. We might have no idea whether the actual savings are €3,500 or €4,500 a week. But we might be quite confident they’re more than €1,667.</p>
+<p>That’s enough to make the decision under our assumptions. And if we’re uncertain about which side of that threshold we’re on, we know exactly what we need to investigate.</p>
+<h2>One more interesting question</h2>
+<p>What if the onboarding improvement didn’t have to take six weeks? What if we could address the single biggest source of customer drop-off in two weeks and capture €9,000 of the weekly benefit?</p>
+<p>That smaller version would score 4,500, putting it ahead of billing. We could ship it first, tackle billing next and decide separately whether the rest of the onboarding work was worth doing.</p>
+<p>That’s probably my favourite outcome of using a model like CD3. A conversation that started with prioritization can turn into a conversation about how we design and slice our work.</p>
+<p>Of course, dependencies, hard deadlines, changing costs of delay and strategic commitments can all change the decision. I wouldn’t use this to automatically sort an entire backlog.</p>
+<p>I would, however, bring one question into almost every prioritization discussion.</p>
+<blockquote>
+<p>What does everything else have to wait for, and what does that waiting cost us?</p>
+</blockquote>
+<h2 id="reading">Further reading</h2>
+<ul>
+<li><a href="https://blackswanfarming.com/cost-of-delay-divided-by-duration/">Black Swan Farming, “Cost of Delay Divided by Duration”</a>. Work through the sequencing rule behind the onboarding and billing example.</li>
+<li><a href="https://www.productplan.com/glossary/weighted-shortest-job-first">ProductPlan, “Weighted Shortest Job First”</a>. Compare the euro estimates here with a relative scoring approach for teams that struggle to put a price on waiting.</li>
+</ul>
+</article>
+    <footer><nav class="pager" aria-label="Adjacent essays">
+    
+    
+    </nav><nav class="site" aria-label="Blog footer"><a href="../">All essays</a><a href="../topics/">Topics</a><a href="#top">Back to top</a></nav></footer></main></body></html>
